@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Body from "./components/Body";
 import Login from "./components/Login";
@@ -8,6 +7,7 @@ import Requests from "./components/Requests";
 import { Provider } from "react-redux";
 import appStore from "./Utils/AppStore";
 import Feed from "./components/Feed";
+import Chat from "./components/Chat";
 
 function App() {
   return (
@@ -20,6 +20,7 @@ function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/connections" element={<Connections />} />
             <Route path="/requests" element={<Requests />} />
+            <Route path="/chat/:userId" element={<Chat />} />
           </Route>
         </Routes>
       </BrowserRouter>
