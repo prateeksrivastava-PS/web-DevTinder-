@@ -1,3 +1,4 @@
+// Shared footer displayed below every routed page.
 const Footer = () => {
   return (
     <div>

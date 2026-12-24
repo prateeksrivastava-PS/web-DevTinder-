@@ -9,11 +9,15 @@ import appStore from "./Utils/AppStore";
 import Feed from "./components/Feed";
 import Chat from "./components/Chat";
 
+// Root application component:
+// - Installs the Redux store for the entire component tree.
+// - Configures browser routes and their shared page layout.
 function App() {
   return (
     <Provider store={appStore}>
       <BrowserRouter>
         <Routes>
+          {/* Body supplies the navbar, footer, and nested route outlet. */}
           <Route path="/" element={<Body />}>
             <Route index element={<Feed />} />
             <Route path="/login" element={<Login />} />

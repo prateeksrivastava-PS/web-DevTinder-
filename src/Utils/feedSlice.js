@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+// Stores discoverable profiles and removes a profile after an interest/ignore action.
 const feedSlice= createSlice({
     name:"feed",
     initialState:null,

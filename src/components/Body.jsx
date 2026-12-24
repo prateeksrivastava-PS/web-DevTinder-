@@ -7,12 +7,15 @@ import { useDispatch, useSelector } from "react-redux";
 import { addUser } from "../Utils/userSlice";
 import { useEffect } from "react";
 
+// Shared authenticated layout:
+// restores the current user, renders navigation, and displays child routes.
 const Body = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const userData = useSelector((store) => store.user);
 
   useEffect(() => {
+    // Restore the session on direct navigation or refresh.
     const fetchUser = async () => {
       if (userData?._id) return;
 

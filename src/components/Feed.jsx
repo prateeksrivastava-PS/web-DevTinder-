@@ -1,10 +1,11 @@
 import axios from "axios";
 import { base_url } from "../Utils/constants";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addFeed } from "../Utils/feedSlice";
 import UserCard from "./UserCard";
 
+// Discovery page: fetches profiles page-by-page and renders reusable profile cards.
 const Feed = () => {
   const dispatch = useDispatch();
   const feed = useSelector((store) => store.feed);
@@ -13,8 +14,10 @@ const Feed = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
 
-const fetchFeed = async () => {
+// Load only the requested feed page and update Redux pagination state.
+const fetchFeed = useCallback(async () => {
   try {
+    setLoading(true);
     const res = await axios.get(base_url + "feed", {
       withCredentials: true,
       params: {
@@ -29,12 +32,18 @@ const fetchFeed = async () => {
     console.log("Feed response:", res.data);
   } catch (err) {
     console.log("Full error:", err);
+  } finally {
+    setLoading(false);
   }
-};
+}, [dispatch, page]);
 
   useEffect(() => {
-    fetchFeed();
-  }, [page]);
+    const loadFeed = async () => {
+      await fetchFeed();
+    };
+
+    loadFeed();
+  }, [fetchFeed]);
 
   return (
     <div className="min-h-screen bg-base-200">

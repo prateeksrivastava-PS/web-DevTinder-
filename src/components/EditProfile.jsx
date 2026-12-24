@@ -1,10 +1,11 @@
 import { useState } from "react";
 import UserCard from "./UserCard";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import axios from "axios";
 import { base_url } from "../Utils/constants";
 import { addUser } from "../Utils/userSlice";
 
+// Profile editor with controlled form fields and a live UserCard preview.
 const EditProfile = ({ userInfo }) => {
   const [firstName, setFirstName] = useState(userInfo?.firstName ?? "");
   const [lastName, setLastName] = useState(userInfo?.lastName ?? "");
@@ -16,6 +17,7 @@ const EditProfile = ({ userInfo }) => {
 
   const dispatch = useDispatch();
 
+  // Save form values to the REST API and update the Redux user profile.
   const saveProfile = async () => {
     try {
       const res = await axios.patch(

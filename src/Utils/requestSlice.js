@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+// Stores pending incoming connection requests.
 const requestSlice = createSlice({
   name: "requests",
   initialState: null,

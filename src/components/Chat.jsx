@@ -1,11 +1,12 @@
 import axios from "axios";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { base_url } from "../Utils/constants";
 
 // Import the reusable Socket.IO connection
 import socket from "../Utils/socket";
 
+// Real-time chat page for one selected connection.
 const Chat = () => {
   const { userId } = useParams();
 
@@ -20,7 +21,7 @@ const Chat = () => {
   const imageInputRef = useRef(null);
   const fileInputRef = useRef(null);
 
-  const fetchConnection = async () => {
+  const fetchConnection = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
@@ -43,12 +44,16 @@ const Chat = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [userId]);
 
   // Fetch the selected connection when the Chat page loads
   useEffect(() => {
-    fetchConnection();
-  }, [userId]);
+    const loadConnection = async () => {
+      await fetchConnection();
+    };
+
+    loadConnection();
+  }, [fetchConnection]);
 
   // Finding Chat history
 
@@ -82,7 +87,6 @@ const Chat = () => {
       }
     };
 
-    setMessages([]);
     fetchChatHistory();
   }, [selectedUser]);
 

@@ -4,14 +4,15 @@ import { Link } from "react-router-dom";
 import { base_url } from "../Utils/constants";
 import { removeUser } from "../Utils/userSlice";
 
-
+// Top navigation with profile links and server-side logout.
 const NavBar = () => {
-  // Geeting the data  from redux
+  // Read the authenticated user from Redux.
   const user = useSelector((store) => store.user);
   console.log("USer Data", user);
 
   const dispatch = useDispatch();
 
+  // End the backend session and clear the locally cached user.
   const logout = async () => {
     try {
       await axios.post(base_url + "logout", {}, { withCredentials: true });

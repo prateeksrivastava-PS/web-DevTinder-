@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { base_url } from "../Utils/constants";
 import axios from "axios";
 
+// Authentication page supporting both login and new-account signup.
 const Login = () => {
   const [emailId, setEmailId] = useState("");
   const [password, setPassword] = useState("Kobe@2001");
@@ -14,6 +15,7 @@ const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
+  // Authenticate an existing user and store the returned profile in Redux.
   const handelLogin = async () => {
     try {
       const res = await fetch(base_url + "login", {
@@ -41,6 +43,7 @@ const Login = () => {
     }
   };
 
+  // Register a new user and immediately open profile editing.
   const handelSignUp = async () => {
     try {
       const res = await axios.post(

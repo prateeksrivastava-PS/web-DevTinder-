@@ -1,13 +1,16 @@
 import axios from "axios";
 import { base_url } from "../Utils/constants";
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addRequest, removeRequest } from "../Utils/requestSlice";
 
+// Displays incoming connection requests and supports accept/reject actions.
 const Requests = () => {
   const requests = useSelector((store) => store.request);
   const dispatch = useDispatch();
-  const fetchRequests = async () => {
+
+  // Load pending requests sent by other users.
+  const fetchRequests = useCallback(async () => {
     try {
       const res = await axios.get(base_url + "user/requests/received", {
         withCredentials: true,
@@ -17,8 +20,9 @@ const Requests = () => {
       // Block for handel err
       console.log(err);
     }
-  };
+  }, [dispatch]);
 
+  // Accept or reject one request, then remove it from Redux immediately.
   const reviewRequest = async (status, _id) => {
     try {
       await axios.post(
@@ -32,8 +36,12 @@ const Requests = () => {
     }
   };
   useEffect(() => {
-    fetchRequests();
-  }, []);
+    const loadRequests = async () => {
+      await fetchRequests();
+    };
+
+    loadRequests();
+  }, [fetchRequests]);
   if (!requests) return;
   if (requests.length === 0)
     return (

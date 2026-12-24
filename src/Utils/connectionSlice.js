@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+// Stores accepted connections and supports removing one if needed.
 const connectionSlice= createSlice({
     name:"connections",
     initialState:null,

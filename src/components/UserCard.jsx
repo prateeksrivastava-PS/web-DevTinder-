@@ -3,11 +3,12 @@ import { base_url } from "../Utils/constants";
 import { useDispatch } from "react-redux";
 import { removeUserFromFeed } from "../Utils/feedSlice";
 
-
+// Reusable profile card used by the discovery feed and live profile preview.
 const UserCard = ({ users, preview = false }) => {
   const userList = Array.isArray(users) ? users : [users];
   const dispatch= useDispatch();
 
+  // Send an interest or ignore decision and remove the profile from this feed.
   const handelProfile = async (status, id) => {
     try {
       axios.post(

@@ -1,4 +1,7 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+/* Global styling entry: Tailwind utilities and DaisyUI components are
+   processed by the Vite plugin for every React page. */
+
 

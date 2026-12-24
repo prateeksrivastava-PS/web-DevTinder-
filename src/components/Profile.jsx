@@ -1,5 +1,7 @@
 import EditProfile from "./EditProfile";
 import { useSelector } from "react-redux";
+
+// Profile route: read the current user and delegate editing to EditProfile.
 const Profile = ()=>{
      const user = useSelector((store) => store.user);
 

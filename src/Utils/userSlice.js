@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-
+// Stores the currently authenticated user and provides login/logout actions.
 const userSlice = createSlice({
   name: "user",
   initialState: null,
@@ -8,7 +8,7 @@ const userSlice = createSlice({
     addUser: (state, action) => {
       return action.payload;
     },
-    removeUser: (state,action) => {
+    removeUser: () => {
       return null;
     },
   },

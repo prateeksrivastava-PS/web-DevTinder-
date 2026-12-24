@@ -1,18 +1,20 @@
 
 import axios from "axios";
 import { base_url } from "../Utils/constants";
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addConnections } from "../Utils/connectionSlice";
 import { useNavigate } from "react-router-dom";
 
+// Displays accepted connections and links each connection to its chat route.
 const Connections = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const connections = useSelector((store) => store.connections);
 
-  const fetchConnections = async () => {
+  // Fetch accepted connections and cache the response in Redux.
+  const fetchConnections = useCallback(async () => {
     try {
       const res = await axios.get(base_url + "user/connections", {
         withCredentials: true,
@@ -23,11 +25,15 @@ const Connections = () => {
     } catch (err) {
       console.log(err);
     }
-  };
+  }, [dispatch]);
 
   useEffect(() => {
-    fetchConnections();
-  }, []);
+    const loadConnections = async () => {
+      await fetchConnections();
+    };
+
+    loadConnections();
+  }, [fetchConnections]);
 
   if (!connections) return;
 
