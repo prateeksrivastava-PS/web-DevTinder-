@@ -5,10 +5,12 @@ import { removeUserFromFeed } from "../Utils/feedSlice";
 
 // Reusable profile card used by the discovery feed and live profile preview.
 const UserCard = ({ users, preview = false }) => {
+  // Accept one profile or a list so the same card can serve both feed and preview.
   const userList = Array.isArray(users) ? users : [users];
   const dispatch= useDispatch();
 
-  // Send an interest or ignore decision and remove the profile from this feed.
+  // Start the interest/ignore request and optimistically remove the profile
+  // from the visible feed so the card does not remain after a decision.
   const handelProfile = async (status, id) => {
     try {
       axios.post(
@@ -23,6 +25,7 @@ const UserCard = ({ users, preview = false }) => {
   };
 
   return (
+    // Preview mode keeps the card full-width and hides feed action buttons.
     <div
       className={
         preview
@@ -41,6 +44,7 @@ const UserCard = ({ users, preview = false }) => {
             }`}
           >
             <figure className="relative h-72 w-full bg-slate-100">
+              {/* Use a gradient initial if the person has not uploaded a photo. */}
               {user.photoUrl ? (
                 <img
                   src={user.photoUrl}
@@ -82,6 +86,7 @@ const UserCard = ({ users, preview = false }) => {
                 {user.about || "No bio available"}
               </p>
 
+              {/* Profile editing preview is informational, not actionable. */}
               {!preview && (
                 <div className="mt-5 grid grid-cols-2 gap-3">
                   <button

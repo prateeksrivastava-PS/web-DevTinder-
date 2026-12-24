@@ -3,10 +3,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { base_url } from "../Utils/constants";
 
-// Import the reusable Socket.IO connection
+// Reuse the app's single Socket.IO client rather than creating one per render.
 import socket from "../Utils/socket";
 
-// Real-time chat page for one selected connection.
+// Conversation page for one accepted connection. REST loads the connection
+// and history; Socket.IO delivers new messages while the page is active.
 const Chat = () => {
   const { userId } = useParams();
 
@@ -24,6 +25,7 @@ const Chat = () => {
   const imageInputRef = useRef(null);
   const fileInputRef = useRef(null);
 
+  // Resolve the route's user ID against the signed-in user's accepted contacts.
   const fetchConnection = useCallback(async () => {
     try {
       setLoading(true);
@@ -49,7 +51,7 @@ const Chat = () => {
     }
   }, [userId]);
 
-  // Fetch the selected connection when the Chat page loads
+  // Resolve the recipient before requesting their conversation history.
   useEffect(() => {
     const loadConnection = async () => {
       await fetchConnection();
@@ -58,8 +60,7 @@ const Chat = () => {
     loadConnection();
   }, [fetchConnection]);
 
-  // Finding Chat history
-
+  // Convert API message fields into the sender/attachment shape used by JSX.
   useEffect(() => {
     if (!selectedUser) return;
 
@@ -94,9 +95,7 @@ const Chat = () => {
     fetchChatHistory();
   }, [selectedUser]);
 
-  // Connect to Socket.IO after the selected connection is loaded
-
-  // Listen for incoming real-time messages
+  // Listen only for messages from the currently open recipient.
   useEffect(() => {
     const handleReceiveMessage = (data) => {
       // Only display messages from the currently selected connection
@@ -131,7 +130,7 @@ const Chat = () => {
   useEffect(() => {
     if (!selectedUser) return;
 
-    // Listen for successful Socket.IO connection
+    // Surface connection lifecycle information for debugging.
     socket.on("connect", () => {
       console.log("Socket connected:", socket.id);
     });
@@ -152,21 +151,21 @@ const Chat = () => {
     };
   }, [selectedUser]);
 
-  // Scroll to the latest message whenever messages change
+  // Keep the newest message visible after history loads or a message arrives.
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
       behavior: "smooth",
     });
   }, [messages]);
 
-  // Clean up attachment preview URL when attachment changes or component unmounts
+  // Release locally-created blob URLs when a preview is replaced or dismissed.
   useEffect(() => {
     if (!attachment?.preview) return;
 
     return () => URL.revokeObjectURL(attachment.preview);
   }, [attachment]);
 
-  // Handle image or file selection
+  // Store the selected file and create a local preview for images.
   const handleAttachment = (file) => {
     if (!file) return;
 
@@ -176,9 +175,8 @@ const Chat = () => {
     });
   };
 
-  // Handle sending a message locally for now
-  // Handle sending a message through Socket.IO
-
+  // Upload an optional attachment first, then emit the message to the server.
+  // Append an optimistic copy so the sender sees it immediately.
   const handleSendMessage = async () => {
     if (!message.trim() && !attachment) return;
     if (!selectedUser) return;
@@ -249,7 +247,7 @@ const Chat = () => {
   return (
     <div className="page-shell px-3 py-5 sm:px-6 sm:py-8">
       <div className="mx-auto flex h-[82vh] min-h-[500px] max-w-5xl flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-[0_24px_70px_rgba(31,38,62,0.12)]">
-        {/* Chat header */}
+        {/* Recipient identity, back navigation, and chat-level actions. */}
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
           <div className="flex items-center gap-4 min-w-0">
             <Link
@@ -302,10 +300,11 @@ const Chat = () => {
           </div>
         </div>
 
-        {/* Chat message area */}
+        {/* Message history and the welcome state for a new conversation. */}
         <div className="flex-1 overflow-y-auto px-4 sm:px-7 py-6 bg-[#f7f8fc]">
           {messages.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center px-5">
+              {/* Until a delete API exists this is a local-only UI operation. */}
               {chatClearedLocally && (
                 <p className="mb-5 max-w-lg rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
                   Chat cleared from this screen. It will return after refresh until server-side deletion is connected.
@@ -417,6 +416,7 @@ const Chat = () => {
                           minute: "2-digit",
                         })}
                       </time>
+                      {/* This action removes only the message currently being rendered. */}
                       <button
                         type="button"
                         onClick={() => setMessageToDelete(msg.id)}
@@ -438,7 +438,7 @@ const Chat = () => {
           )}
         </div>
 
-        {/* Attachment preview area */}
+        {/* Preview selected files and compose the next outgoing message. */}
         <div className="border-t border-slate-200 bg-white p-3 sm:p-5">
           {attachment && (
             <div className="mb-3 p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-center gap-3 text-slate-900">
@@ -473,7 +473,7 @@ const Chat = () => {
             </div>
           )}
 
-          {/* Hidden image and file inputs */}
+          {/* Hidden pickers are opened by the visible image/file controls. */}
           <div className="flex items-end gap-1.5 rounded-2xl border border-slate-200 bg-slate-50 p-2 transition-all focus-within:border-indigo-400 focus-within:ring-4 focus-within:ring-indigo-100 sm:gap-2">
             <input
               ref={imageInputRef}
@@ -551,6 +551,7 @@ const Chat = () => {
           </p>
         </div>
       </div>
+      {/* Chat-level clear dialog; it only clears this page's local message list. */}
       {showDeleteConfirm && (
         <div
           className="fixed inset-0 z-[60] grid place-items-center bg-slate-950/45 p-4 backdrop-blur-sm"
@@ -604,6 +605,7 @@ const Chat = () => {
           </section>
         </div>
       )}
+      {/* Separate confirmation prevents a per-message delete from clearing history. */}
       {messageToDelete && (
         <div
           className="fixed inset-0 z-[60] grid place-items-center bg-slate-950/45 p-4 backdrop-blur-sm"

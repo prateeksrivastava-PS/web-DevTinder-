@@ -1,4 +1,4 @@
-// Shared footer displayed below every routed page.
+// Shared brand/footer row displayed below the nested route content.
 const Footer = () => {
   return (
     <footer className="border-t border-slate-200/70 bg-white/70 px-5 py-5 backdrop-blur-xl">

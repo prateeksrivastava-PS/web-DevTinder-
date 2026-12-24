@@ -4,9 +4,10 @@ import { Link } from "react-router-dom";
 import { base_url } from "../Utils/constants";
 import { removeUser } from "../Utils/userSlice";
 
-// Top navigation with profile links and server-side logout.
+// Shared top navigation: shows the signed-in profile and opens the main
+// account routes from the avatar menu.
 const NavBar = () => {
-  // Read the authenticated user from Redux.
+  // The user value controls the welcome label and avatar fallback.
   const user = useSelector((store) => store.user);
   console.log("USer Data", user);
 
@@ -15,6 +16,7 @@ const NavBar = () => {
   // End the backend session and clear the locally cached user.
   const logout = async () => {
     try {
+      // Clear Redux only after the server invalidates the session cookie.
       await axios.post(base_url + "logout", {}, { withCredentials: true });
       dispatch(removeUser());
 
@@ -58,6 +60,7 @@ const NavBar = () => {
               </div>
             )}
           </div>
+          {/* These links remain available from every routed page. */}
           <ul
             tabIndex={-1}
             className="menu menu-sm dropdown-content surface-card z-50 mt-3 w-56 rounded-2xl p-2"

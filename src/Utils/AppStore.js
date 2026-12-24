@@ -4,10 +4,14 @@ import feedReducer from "./feedSlice";
 import connectionReducer from "./connectionSlice"
 import requestReducer from "./requestSlice"
 
-// Central Redux store used by all application components.
+// Root Redux store. Each key becomes a shared state branch consumed with
+// useSelector and changed through the corresponding slice actions.
 const appStore = configureStore({
-  reducer: { user: userReducer ,feed: feedReducer,   connections:connectionReducer,
-    request:requestReducer
+  reducer: {
+    user: userReducer, // Current authenticated user's profile.
+    feed: feedReducer, // Discoverable profiles and feed actions.
+    connections: connectionReducer, // Accepted connections.
+    request: requestReducer, // Incoming connection requests.
   },
 });
 export default appStore;

@@ -6,7 +6,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { addConnections } from "../Utils/connectionSlice";
 import { useNavigate } from "react-router-dom";
 
-// Displays accepted connections and links each connection to its chat route.
+// Connections page: fetches accepted relationships, caches them in Redux,
+// and offers a direct route into each person's one-to-one conversation.
 const Connections = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -16,6 +17,7 @@ const Connections = () => {
   // Fetch accepted connections and cache the response in Redux.
   const fetchConnections = useCallback(async () => {
     try {
+      // The API returns the signed-in user's accepted connections.
       const res = await axios.get(base_url + "user/connections", {
         withCredentials: true,
       });
@@ -37,6 +39,7 @@ const Connections = () => {
 
   if (!connections) return;
 
+  // Keep an empty-state view distinct from the still-loading null state above.
   if (connections.length === 0)
     return (
       <div className="page-shell flex items-center justify-center px-4">
@@ -76,7 +79,7 @@ const Connections = () => {
             >
               <div className="card-body flex flex-row items-center gap-5 p-5">
 
-                {/* Profile Image */}
+                        {/* Avatar identifies the connection beside their profile details. */}
                 <div className="avatar shrink-0">
                   <div className="w-20 h-20 rounded-full ring-4 ring-indigo-50">
                     <img
@@ -86,7 +89,7 @@ const Connections = () => {
                   </div>
                 </div>
 
-                {/* User Details */}
+                {/* Show optional demographic details and a short bio. */}
                 <div className="flex-1 min-w-0">
                   <h2 className="text-xl font-bold truncate">
                     {firstName} {lastName}
@@ -102,14 +105,14 @@ const Connections = () => {
                   </p>
                 </div>
 
-                {/* Connection Badge */}
+                {/* The accepted relationship is established by this page's API. */}
                 <div className="hidden sm:block shrink-0">
                   <span className="badge badge-success badge-outline">
                     Connected
                   </span>
                 </div>
 
-                {/* Chat Button */}
+                {/* Pass the connection's user ID to the parameterized chat route. */}
                 <div className="shrink-0">
                   <button
                     className="h-11 rounded-xl bg-indigo-600 px-5 font-bold text-white shadow-lg shadow-indigo-100 hover:bg-indigo-700"

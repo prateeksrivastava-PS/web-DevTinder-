@@ -4,7 +4,8 @@ import { useCallback, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addRequest, removeRequest } from "../Utils/requestSlice";
 
-// Displays incoming connection requests and supports accept/reject actions.
+// Requests page: retrieves incoming connection invitations and lets the user
+// accept or reject each request through the review endpoint.
 const Requests = () => {
   const requests = useSelector((store) => store.request);
   const dispatch = useDispatch();
@@ -12,6 +13,7 @@ const Requests = () => {
   // Load pending requests sent by other users.
   const fetchRequests = useCallback(async () => {
     try {
+      // Requests include the sender profile needed to render each invitation.
       const res = await axios.get(base_url + "user/requests/received", {
         withCredentials: true,
       });
@@ -22,7 +24,8 @@ const Requests = () => {
     }
   }, [dispatch]);
 
-  // Accept or reject one request, then remove it from Redux immediately.
+  // Submit the review status; remove the request from the visible list only
+  // after the API confirms the decision.
   const reviewRequest = async (status, _id) => {
     try {
       await axios.post(
@@ -42,6 +45,7 @@ const Requests = () => {
 
     loadRequests();
   }, [fetchRequests]);
+  // Null indicates the initial fetch has not populated this Redux slice yet.
   if (!requests) return;
   if (requests.length === 0)
     return (
@@ -71,7 +75,7 @@ const Requests = () => {
           </span>
         </div>
 
-        {/* Request Cards */}
+        {/* Each card retains the request ID for accept/reject API actions. */}
         <div className="flex flex-col gap-5">
           {requests.map((request) => {
             const { _id, fromUserId, status, createdAt } = request;
@@ -83,14 +87,14 @@ const Requests = () => {
               >
                 <div className="card-body p-5">
                   <div className="flex flex-col sm:flex-row items-center gap-5">
-                    {/* Profile Image */}
+                    {/* Sender avatar and summary help identify who requested. */}
                     <div className="avatar shrink-0">
                       <div className="w-24 h-24 rounded-full ring-4 ring-indigo-50">
                         <img src={fromUserId?.photoUrl || "https://via.placeholder.com/150"} alt="User Profile" />
                       </div>
                     </div>
 
-                    {/* User Information */}
+                    {/* The status and creation date add context to the request. */}
                     <div className="flex-1 min-w-0 text-center sm:text-left">
                       <h2 className="text-xl font-bold">
                         {fromUserId?.firstName} {fromUserId?.lastName}
@@ -106,7 +110,7 @@ const Requests = () => {
                       </p>
                     </div>
 
-                    {/* Action Buttons - UI Only */}
+                    {/* These buttons perform server-side request review. */}
                     <div className="flex gap-3 w-full sm:w-auto">
                       <button className="h-11 flex-1 rounded-xl bg-indigo-600 px-4 font-bold text-white shadow-lg shadow-indigo-100 hover:bg-indigo-700 sm:w-28" onClick={()=>reviewRequest("accepted",_id)}>
                         ✓ Accept

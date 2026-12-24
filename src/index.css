@@ -4,6 +4,7 @@
 /* Global styling entry: Tailwind utilities and DaisyUI components are
    processed by the Vite plugin for every React page. */
 
+/* Shared color tokens used by custom page surfaces and brand elements. */
 :root {
   color-scheme: light;
   --ink: #172033;
@@ -15,6 +16,7 @@
   --surface: rgba(255, 255, 255, 0.82);
 }
 
+/* Normalize sizing and browser defaults before Tailwind component styles. */
 * {
   box-sizing: border-box;
 }
@@ -23,6 +25,7 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Global typography and soft page background. */
 body {
   margin: 0;
   min-width: 320px;
@@ -46,6 +49,7 @@ a {
   transition: all 180ms ease;
 }
 
+/* Keep keyboard focus visible even on custom-styled controls. */
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
@@ -54,6 +58,7 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+/* Reusable translucent navigation treatment. */
 .glass-nav {
   border-bottom: 1px solid rgba(148, 163, 184, 0.16);
   background: rgba(255, 255, 255, 0.82);
@@ -61,6 +66,7 @@ a:focus-visible {
   backdrop-filter: blur(18px);
 }
 
+/* Gradient brand tile used in navigation and footer. */
 .brand-mark {
   display: grid;
   place-items: center;
@@ -72,6 +78,7 @@ a:focus-visible {
   box-shadow: 0 10px 24px rgba(91, 92, 226, 0.24);
 }
 
+/* Shared page backdrop and heading treatment across app sections. */
 .page-shell {
   min-height: calc(100vh - 76px);
   background:
@@ -84,6 +91,7 @@ a:focus-visible {
   color: #1d2540;
 }
 
+/* Reusable glass surface for forms, status panels, and list rows. */
 .surface-card {
   border: 1px solid var(--line);
   background: var(--surface);
@@ -91,6 +99,7 @@ a:focus-visible {
   backdrop-filter: blur(14px);
 }
 
+/* Shared hoverable profile tile used in discovery and profile preview. */
 .profile-card {
   overflow: hidden;
   border: 1px solid rgba(148, 163, 184, 0.18);
@@ -105,12 +114,14 @@ a:focus-visible {
   box-shadow: 0 26px 60px rgba(31, 38, 62, 0.14);
 }
 
+/* Decorative backdrop for the authentication page's desktop panel. */
 .auth-hero {
   background:
     linear-gradient(145deg, rgba(20, 25, 57, 0.94), rgba(70, 62, 163, 0.88)),
     url("/icons.svg") center / cover;
 }
 
+/* Decorative floating circles in the authentication hero. */
 .auth-dot {
   position: absolute;
   border-radius: 999px;

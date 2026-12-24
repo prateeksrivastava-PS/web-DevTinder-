@@ -5,7 +5,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { addFeed } from "../Utils/feedSlice";
 import UserCard from "./UserCard";
 
-// Discovery page: fetches profiles page-by-page and renders reusable profile cards.
+// Discovery page: requests a page of suggested developers, stores the response
+// in Redux, and renders navigation for moving through the result pages.
 const Feed = () => {
   const dispatch = useDispatch();
   const feed = useSelector((store) => store.feed);
@@ -14,29 +15,32 @@ const Feed = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
 
-// Load only the requested feed page and update Redux pagination state.
-const fetchFeed = useCallback(async () => {
-  try {
-    setLoading(true);
-    const res = await axios.get(base_url + "feed", {
-      withCredentials: true,
-      params: {
-        page: page,
-        limit: 3,
-      },
-    });
+  // Keep the API request tied to the active page. The limit controls how many
+  // profile cards the server returns for each page.
+  const fetchFeed = useCallback(async () => {
+    try {
+      setLoading(true);
+      const res = await axios.get(base_url + "feed", {
+        withCredentials: true,
+        params: {
+          page: page,
+          limit: 3,
+        },
+      });
 
-    dispatch(addFeed(res.data.data));
-    setTotalPages(res.data.totalPages);
+      // Cache both the displayed profiles and the server's page count.
+      dispatch(addFeed(res.data.data));
+      setTotalPages(res.data.totalPages);
 
-    console.log("Feed response:", res.data);
-  } catch (err) {
-    console.log("Full error:", err);
-  } finally {
-    setLoading(false);
-  }
-}, [dispatch, page]);
+      console.log("Feed response:", res.data);
+    } catch (err) {
+      console.log("Full error:", err);
+    } finally {
+      setLoading(false);
+    }
+  }, [dispatch, page]);
 
+  // Reload whenever the page number changes, including the initial visit.
   useEffect(() => {
     const loadFeed = async () => {
       await fetchFeed();
@@ -67,7 +71,7 @@ const fetchFeed = useCallback(async () => {
           </div>
         </div>
 
-        {/* Feed */}
+        {/* Render a loading indicator, the profile grid, or an empty result state. */}
         {loading ? (
           <div className="flex justify-center py-20">
             <span className="loading loading-spinner loading-lg text-primary"></span>
@@ -88,7 +92,7 @@ const fetchFeed = useCallback(async () => {
           </div>
         )}
 
-        {/* Pagination */}
+        {/* Disable navigation at the first/last page and while loading. */}
         <div className="mt-10 flex items-center justify-center gap-3">
 
           <button

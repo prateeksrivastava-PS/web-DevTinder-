@@ -5,8 +5,11 @@ import { useNavigate } from "react-router-dom";
 import { base_url } from "../Utils/constants";
 import axios from "axios";
 
-// Authentication page supporting both login and new-account signup.
+// Handles account creation and sign-in on one page. Form values stay in local
+// component state; successful API responses populate the shared Redux user.
 const Login = () => {
+  // Controlled inputs keep the credentials and optional signup names in sync
+  // with what is displayed in the form.
   const [emailId, setEmailId] = useState("");
   const [password, setPassword] = useState("Kobe@2001");
   const [firstName, setFirstName] = useState("");
@@ -36,6 +39,7 @@ const Login = () => {
         return;
       }
 
+      // The login endpoint returns the user profile at the response root.
       dispatch(addUser(data));
       return navigate("/");
     } catch (err) {
@@ -58,6 +62,7 @@ const Login = () => {
           withCredentials: true,
         },
       );
+      // Signup wraps its new profile in `data`, unlike the login response.
       dispatch(addUser(res.data.data));
       return navigate("/profile");
     } catch (err) {
@@ -69,6 +74,7 @@ const Login = () => {
     <div className="min-h-screen bg-[#f7f8fc] p-3 sm:p-5">
       <div className="mx-auto min-h-[calc(100vh-40px)] max-w-[1180px] overflow-hidden rounded-[32px] border border-white/80 bg-white shadow-[0_30px_90px_rgba(40,48,82,0.16)]">
         <div className="grid min-h-[calc(100vh-40px)] lg:grid-cols-[1.05fr_0.95fr]">
+          {/* Desktop brand panel explains the purpose of the developer network. */}
           <section className="auth-hero relative hidden overflow-hidden p-12 lg:flex lg:flex-col lg:justify-between text-white">
             <span className="auth-dot one" />
             <span className="auth-dot two" />
@@ -105,6 +111,7 @@ const Login = () => {
             </div>
           </section>
 
+          {/* The same form switches between sign-in and signup fields. */}
           <section className="flex items-center justify-center px-5 py-10 sm:px-10 lg:px-14">
             <div className="w-full max-w-md">
               <div className="mb-8 text-center lg:text-left">
@@ -126,6 +133,7 @@ const Login = () => {
 
               <div className="space-y-4">
                 {isSignUp && (
+                  // Names are collected only for account creation.
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <label className="space-y-2 text-sm font-bold text-slate-700" htmlFor="firstName">
                       First name

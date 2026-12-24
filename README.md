@@ -25,6 +25,16 @@ managing connection requests, and chatting with accepted connections.
 6. `Chat.jsx` loads chat history and sends text, image, or file messages.
 7. `EditProfile.jsx` updates user details and provides a live profile preview.
 
+## Source Layout
+
+- `src/components/` contains the routed pages and reusable UI components.
+- `src/Utils/` contains the Redux store/slices, API URL constants, and shared
+  Socket.IO client.
+- `src/assets/` contains imported image/logo assets; `public/` contains files
+  served directly at the site root.
+- `src/index.css` defines the Tailwind/DaisyUI entry point and shared visual
+  tokens used by custom page layouts.
+
 ## Development
 
 ```bash
@@ -41,3 +51,15 @@ npm run build
 
 The API and Socket.IO server addresses are centralized in
 `src/Utils/constants.js`.
+
+## Project Configuration
+
+- `index.html` provides the browser document and React mount element.
+- `vite.config.js` configures the React and Tailwind build plugins.
+- `eslint.config.js` defines source lint rules and ignores generated output.
+- `vercel.json` rewrites app routes to `index.html` so the client router can
+  resolve direct links and page refreshes.
+- `package.json` lists dependencies and npm commands; JSON does not support
+  comments, so its scripts and package roles are documented here.
+- `public/` contains static browser assets, while `src/assets/` contains assets
+  imported by application code.

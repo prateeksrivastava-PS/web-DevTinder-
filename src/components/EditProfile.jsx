@@ -5,8 +5,10 @@ import axios from "axios";
 import { base_url } from "../Utils/constants";
 import { addUser } from "../Utils/userSlice";
 
-// Profile editor with controlled form fields and a live UserCard preview.
+// Profile editor: initializes fields from the authenticated profile, PATCHes
+// edits to the API, and reuses UserCard to preview the updated public profile.
 const EditProfile = ({ userInfo }) => {
+  // Keep the editable draft separate from Redux until the server confirms save.
   const [firstName, setFirstName] = useState(userInfo?.firstName ?? "");
   const [lastName, setLastName] = useState(userInfo?.lastName ?? "");
   const [age, setAge] = useState(userInfo?.age ?? "");
@@ -22,6 +24,7 @@ const EditProfile = ({ userInfo }) => {
   const saveProfile = async () => {
     try {
       setSaving(true);
+      // Send all editable profile fields as one partial profile update.
       const res = await axios.patch(
         base_url + "profile/edit",
         {
@@ -41,6 +44,7 @@ const EditProfile = ({ userInfo }) => {
       setTimeout(() => {
         setShowToast(false);
       }, 2000);
+      // The server response is the canonical profile after a successful save.
       dispatch(addUser(res?.data?.data));
     } catch (err) {
       console.log(err);
@@ -60,7 +64,7 @@ const EditProfile = ({ userInfo }) => {
           </p>
         </div>
 
-        {/* Main Layout */}
+        {/* Form and preview sit side-by-side on wide screens and stack on mobile. */}
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
           {/* Edit Profile Form */}
           <div className="surface-card min-w-0 rounded-3xl">
@@ -128,7 +132,7 @@ const EditProfile = ({ userInfo }) => {
                 </fieldset>
               </div>
 
-              {/* Photo URL */}
+              {/* Photo URL is reflected immediately in the preview card. */}
               <fieldset className="mt-4 space-y-2">
                 <label className="block text-sm font-bold text-slate-700" htmlFor="photourl">
                   Profile Photo URL
@@ -143,7 +147,7 @@ const EditProfile = ({ userInfo }) => {
                 />
               </fieldset>
 
-              {/* About */}
+              {/* Bio is also shown in the preview so the user can check truncation. */}
               <fieldset className="mt-4 space-y-2">
                 <label className="block text-sm font-bold text-slate-700" htmlFor="about">
                   About Me
@@ -171,7 +175,7 @@ const EditProfile = ({ userInfo }) => {
             </div>
           </div>
 
-          {/* Live Profile Preview */}
+          {/* This preview uses the unsaved draft values while editing. */}
           <div className="flex flex-col gap-4 lg:sticky lg:top-24">
             <div>
               <h2 className="text-2xl font-black text-slate-900">Profile preview</h2>
@@ -202,7 +206,7 @@ const EditProfile = ({ userInfo }) => {
         </div>
       </div>
 
-      {/* Success Toast */}
+      {/* Confirm successful persistence only after the API request resolves. */}
       {showToast && (
         <div className="toast toast-top toast-center z-50">
           <div className="alert alert-success shadow-lg">
