@@ -46,18 +46,25 @@ const fetchFeed = useCallback(async () => {
   }, [fetchFeed]);
 
   return (
-    <div className="min-h-screen bg-base-200">
-      <div className="max-w-7xl mx-auto px-4 py-10">
+    <div className="page-shell">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
 
         {/* Header */}
-        <div className="text-center mb-10">
-          <h1 className="text-3xl md:text-4xl font-bold">
-            Discover People
-          </h1>
-
-          <p className="text-base-content/60 mt-2">
-            Find interesting people and build meaningful connections.
-          </p>
+        <div className="mb-9 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <p className="mb-2 text-sm font-black uppercase tracking-[0.18em] text-indigo-600">
+              Developer discovery
+            </p>
+            <h1 className="page-heading text-3xl font-black md:text-5xl">
+              Meet your next collaborator
+            </h1>
+            <p className="mt-3 max-w-xl text-slate-500">
+              Explore developer profiles and find people building what inspires you.
+            </p>
+          </div>
+          <div className="surface-card rounded-2xl px-4 py-3 text-sm font-bold text-slate-600">
+            Showing <span className="text-indigo-600">{feed?.length || 0}</span> profiles
+          </div>
         </div>
 
         {/* Feed */}
@@ -82,22 +89,22 @@ const fetchFeed = useCallback(async () => {
         )}
 
         {/* Pagination */}
-        <div className="flex justify-center items-center gap-4 mt-10">
+        <div className="mt-10 flex items-center justify-center gap-3">
 
           <button
-            className="btn btn-primary"
+            className="btn rounded-xl border-slate-200 bg-white px-5 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50"
             disabled={page === 1 || loading}
             onClick={() => setPage((prev) => prev - 1)}
           >
             Previous
           </button>
 
-          <span className="font-bold">
+          <span className="surface-card rounded-xl px-4 py-3 text-sm font-bold text-slate-600">
             Page {page} of {totalPages}
           </span>
 
           <button
-            className="btn btn-primary"
+            className="btn rounded-xl border-indigo-600 bg-indigo-600 px-5 text-white hover:border-indigo-700 hover:bg-indigo-700"
             disabled={page >= totalPages || loading}
             onClick={() => setPage((prev) => prev + 1)}
           >

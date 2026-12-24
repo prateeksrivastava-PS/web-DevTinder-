@@ -66,136 +66,138 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex justify-center items-center bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 px-4 py-10">
-      <div className="w-full max-w-md">
-        {/* Logo / Heading */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 mb-4">
-            <span className="text-3xl">✨</span>
-          </div>
+    <div className="min-h-screen bg-[#f7f8fc] p-3 sm:p-5">
+      <div className="mx-auto min-h-[calc(100vh-40px)] max-w-[1180px] overflow-hidden rounded-[32px] border border-white/80 bg-white shadow-[0_30px_90px_rgba(40,48,82,0.16)]">
+        <div className="grid min-h-[calc(100vh-40px)] lg:grid-cols-[1.05fr_0.95fr]">
+          <section className="auth-hero relative hidden overflow-hidden p-12 lg:flex lg:flex-col lg:justify-between text-white">
+            <span className="auth-dot one" />
+            <span className="auth-dot two" />
+            <div className="relative z-10 flex items-center gap-3">
+              <span className="brand-mark">D</span>
+              <span className="text-2xl font-black tracking-tight">DevTinder</span>
+            </div>
 
-          <h1 className="text-3xl font-bold text-white">
-            {isSignUp ? "Create Account" : "Welcome Back"}
-          </h1>
+            <div className="relative z-10 max-w-lg">
+              <div className="mb-6 inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur">
+                Build your developer circle
+              </div>
+              <h1 className="text-5xl font-black leading-[1.08] tracking-[-0.05em]">
+                Find people who
+                <span className="block text-[#ff9ba5]">think like you.</span>
+              </h1>
+              <p className="mt-6 max-w-md text-lg leading-8 text-white/65">
+                Meet developers, share ideas, collaborate on projects, and turn
+                meaningful connections into real opportunities.
+              </p>
+            </div>
 
-          <p className="text-slate-400 mt-2">
-            {isSignUp
-              ? "Create your account to get started"
-              : "Login to continue to your account"}
-          </p>
-        </div>
+            <div className="relative z-10 grid grid-cols-3 gap-3">
+              {[
+                ["Discover", "Great people"],
+                ["Connect", "Build trust"],
+                ["Create", "Ship together"],
+              ].map(([title, text]) => (
+                <div key={title} className="rounded-2xl border border-white/10 bg-white/[0.07] p-4 backdrop-blur">
+                  <p className="font-bold">{title}</p>
+                  <p className="mt-1 text-xs text-white/55">{text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
 
-        {/* Auth Card */}
-        <div className="bg-white/10 backdrop-blur-xl border border-white/15 shadow-2xl rounded-3xl p-7 sm:p-9">
-          <h2 className="text-xl font-semibold text-white mb-6">
-            {isSignUp ? "Sign Up" : "Login"}
-          </h2>
+          <section className="flex items-center justify-center px-5 py-10 sm:px-10 lg:px-14">
+            <div className="w-full max-w-md">
+              <div className="mb-8 text-center lg:text-left">
+                <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-500 text-xl text-white shadow-lg shadow-indigo-200 lg:hidden">
+                  D
+                </div>
+                <p className="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-indigo-600">
+                  {isSignUp ? "Join the community" : "Welcome back"}
+                </p>
+                <h2 className="text-3xl font-black tracking-[-0.04em] text-slate-900 sm:text-4xl">
+                  {isSignUp ? "Create your account" : "Sign in to DevTinder"}
+                </h2>
+                <p className="mt-3 text-sm leading-6 text-slate-500">
+                  {isSignUp
+                    ? "A few details and your developer network starts here."
+                    : "Continue to discover developers and conversations."}
+                </p>
+              </div>
 
-          {/* First Name */}
-          {isSignUp && (
-            <>
-              <fieldset className="mb-4">
-                <label
-                  className="block text-sm font-medium text-slate-200 mb-2"
-                  htmlFor="firstName"
-                >
-                  First Name
+              <div className="space-y-4">
+                {isSignUp && (
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <label className="space-y-2 text-sm font-bold text-slate-700" htmlFor="firstName">
+                      First name
+                      <input
+                        type="text"
+                        id="firstName"
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 font-normal text-slate-900 outline-none transition focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                        placeholder="Prateek"
+                      />
+                    </label>
+                    <label className="space-y-2 text-sm font-bold text-slate-700" htmlFor="lastName">
+                      Last name
+                      <input
+                        type="text"
+                        id="lastName"
+                        value={lastName}
+                        onChange={(e) => setLastName(e.target.value)}
+                        className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 font-normal text-slate-900 outline-none transition focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                        placeholder="Srivastava"
+                      />
+                    </label>
+                  </div>
+                )}
+
+                <label className="block space-y-2 text-sm font-bold text-slate-700" htmlFor="email">
+                  Email address
+                  <input
+                    type="email"
+                    id="email"
+                    value={emailId}
+                    onChange={(e) => setEmailId(e.target.value)}
+                    className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 font-normal text-slate-900 outline-none transition focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                    placeholder="you@example.com"
+                  />
                 </label>
-                <input
-                  type="text"
-                  id="firstName"
-                  value={firstName}
-                  onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full h-12 px-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/30 transition"
-                  placeholder="Enter first name"
-                />
-              </fieldset>
 
-              <fieldset className="mb-4">
-                <label
-                  className="block text-sm font-medium text-slate-200 mb-2"
-                  htmlFor="lastName"
-                >
-                  Last Name
+                <label className="block space-y-2 text-sm font-bold text-slate-700" htmlFor="password">
+                  Password
+                  <input
+                    type="password"
+                    id="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 font-normal text-slate-900 outline-none transition focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                    placeholder="Enter your password"
+                  />
                 </label>
-                <input
-                  type="text"
-                  id="lastName"
-                  value={lastName}
-                  onChange={(e) => setLastName(e.target.value)}
-                  className="w-full h-12 px-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/30 transition"
-                  placeholder="Enter last name"
-                />
-              </fieldset>
-            </>
-          )}
 
-          {/* Email */}
-          <fieldset className="mb-4">
-            <label
-              className="block text-sm font-medium text-slate-200 mb-2"
-              htmlFor="email"
-            >
-              Email Address
-            </label>
-            <input
-              type="email"
-              id="email"
-              value={emailId}
-              onChange={(e) => setEmailId(e.target.value)}
-              className="w-full h-12 px-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/30 transition"
-              placeholder="Enter your email"
-            />
-          </fieldset>
+                <button
+                  type="button"
+                  className="mt-2 h-12 w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-500 px-5 font-bold text-white shadow-lg shadow-indigo-200 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0"
+                  onClick={() => (isSignUp ? handelSignUp() : handelLogin())}
+                >
+                  {isSignUp ? "Create account" : "Sign in"}
+                </button>
+              </div>
 
-          {/* Password */}
-          <fieldset className="mb-6">
-            <label
-              className="block text-sm font-medium text-slate-200 mb-2"
-              htmlFor="password"
-            >
-              Password
-            </label>
-            <input
-              type="password"
-              id="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full h-12 px-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/30 transition"
-              placeholder="Enter your password"
-            />
-          </fieldset>
-
-          {/* Submit */}
-          <button
-            type="button"
-            className="w-full h-12 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-lg shadow-indigo-600/20 transition duration-200 active:scale-[0.98]"
-            onClick={() => {
-              isSignUp ? handelSignUp() : handelLogin();
-            }}
-          >
-            {isSignUp ? "Create Account" : "Login"}
-          </button>
-
-          {/* Toggle */}
-          <div className="text-center mt-6">
-            <p className="text-sm text-slate-400">
-              {isSignUp ? "Already have an account?" : "Don't have an account?"}
-
-              <button
-                type="button"
-                onClick={() => setIsSignUp((value) => !value)}
-                className="ml-2 text-indigo-400 hover:text-indigo-300 font-semibold transition"
-              >
-                {isSignUp ? "Login" : "Sign Up"}
-              </button>
-            </p>
-          </div>
+              <div className="mt-7 text-center text-sm text-slate-500">
+                {isSignUp ? "Already have an account?" : "New to DevTinder?"}
+                <button
+                  type="button"
+                  onClick={() => setIsSignUp((value) => !value)}
+                  className="ml-2 font-black text-indigo-600 hover:text-indigo-800"
+                >
+                  {isSignUp ? "Sign in" : "Create account"}
+                </button>
+              </div>
+            </div>
+          </section>
         </div>
-
-        <p className="text-center text-xs text-slate-500 mt-6">
-          © 2026 All rights reserved.
-        </p>
       </div>
     </div>
   );

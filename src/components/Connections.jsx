@@ -39,18 +39,23 @@ const Connections = () => {
 
   if (connections.length === 0)
     return (
-      <div className="text-center mt-10">
-        <h1 className="text-2xl font-bold">No Connections Found</h1>
+      <div className="page-shell flex items-center justify-center px-4">
+        <div className="surface-card max-w-md rounded-3xl p-10 text-center">
+          <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-indigo-50 text-3xl">🤝</div>
+          <h1 className="text-2xl font-black text-slate-900">No connections yet</h1>
+          <p className="mt-3 text-slate-500">Discover developers in the feed to start your network.</p>
+        </div>
       </div>
     );
 
   return (
-    <div className="max-w-4xl mx-auto my-10 px-4">
-      <h1 className="text-3xl font-bold mb-2">My Connections</h1>
-
-      <p className="text-gray-500 mb-6">
-        People you are connected with
-      </p>
+    <div className="page-shell">
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+        <div className="mb-8">
+          <p className="mb-2 text-sm font-black uppercase tracking-[0.18em] text-indigo-600">Your network</p>
+          <h1 className="page-heading text-3xl font-black md:text-4xl">Connections</h1>
+          <p className="mt-2 text-slate-500">{connections.length} people in your developer circle</p>
+        </div>
 
       <div className="flex flex-col gap-4">
         {connections.map((data) => {
@@ -67,13 +72,13 @@ const Connections = () => {
           return (
             <div
               key={_id}
-              className="card bg-base-100 shadow-md border border-base-300 hover:shadow-lg transition-shadow"
+              className="surface-card rounded-2xl transition hover:-translate-y-1 hover:shadow-xl"
             >
               <div className="card-body flex flex-row items-center gap-5 p-5">
 
                 {/* Profile Image */}
                 <div className="avatar shrink-0">
-                  <div className="w-20 h-20 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
+                  <div className="w-20 h-20 rounded-full ring-4 ring-indigo-50">
                     <img
                       src={photoUrl || "https://via.placeholder.com/150"}
                       alt={`${firstName} profile`}
@@ -107,7 +112,7 @@ const Connections = () => {
                 {/* Chat Button */}
                 <div className="shrink-0">
                   <button
-                    className="btn btn-primary btn-sm sm:btn-md"
+                    className="h-11 rounded-xl bg-indigo-600 px-5 font-bold text-white shadow-lg shadow-indigo-100 hover:bg-indigo-700"
                     onClick={() => navigate(`/chat/${_id}`)}
                   >
                     <span>Chat</span>
@@ -118,6 +123,7 @@ const Connections = () => {
             </div>
           );
         })}
+      </div>
       </div>
     </div>
   );

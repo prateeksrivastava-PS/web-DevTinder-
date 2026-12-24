@@ -6,7 +6,11 @@ const Profile = ()=>{
      const user = useSelector((store) => store.user);
 
   if (!user) {
-    return <p>Loading profile...</p>;
+    return (
+      <div className="page-shell flex items-center justify-center">
+        <span className="loading loading-spinner loading-lg text-indigo-600"></span>
+      </div>
+    );
   }
     return (
         <div>

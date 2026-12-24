@@ -14,12 +14,14 @@ const EditProfile = ({ userInfo }) => {
   const [about, setAbout] = useState(userInfo?.about ?? "");
   const [photoUrl, setPhotoUrl] = useState(userInfo?.photoUrl ?? "");
   const [showToast, setShowToast] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   const dispatch = useDispatch();
 
   // Save form values to the REST API and update the Redux user profile.
   const saveProfile = async () => {
     try {
+      setSaving(true);
       const res = await axios.patch(
         base_url + "profile/edit",
         {
@@ -42,32 +44,35 @@ const EditProfile = ({ userInfo }) => {
       dispatch(addUser(res?.data?.data));
     } catch (err) {
       console.log(err);
+    } finally {
+      setSaving(false);
     }
   };
   return (
-    <div className="min-h-screen bg-base-200 px-4 py-10">
-      <div className="max-w-6xl mx-auto">
+    <div className="page-shell px-4 py-10">
+      <div className="mx-auto max-w-6xl">
         {/* Page Heading */}
         <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold">Edit Your Profile</h1>
-          <p className="text-base-content/60 mt-2">
+          <p className="mb-2 text-sm font-black uppercase tracking-[0.18em] text-indigo-600">Personal profile</p>
+          <h1 className="page-heading text-3xl font-black md:text-4xl">Edit your profile</h1>
+          <p className="mt-2 text-slate-500">
             Update your personal information and customize your profile.
           </p>
         </div>
 
         {/* Main Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
           {/* Edit Profile Form */}
-          <div className="card bg-base-100 shadow-xl border border-base-300">
-            <div className="card-body p-6 md:p-8">
-              <h2 className="text-2xl font-bold mb-1">Personal Information</h2>
-              <p className="text-sm text-base-content/60 mb-5">
+          <div className="surface-card min-w-0 rounded-3xl">
+            <div className="p-6 md:p-8">
+              <h2 className="mb-1 text-2xl font-black text-slate-900">Personal information</h2>
+              <p className="mb-6 text-sm text-slate-500">
                 Make changes to your profile details.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <fieldset className="fieldset">
-                  <label className="label" htmlFor="firstName">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <fieldset className="min-w-0 space-y-2">
+                  <label className="block text-sm font-bold text-slate-700" htmlFor="firstName">
                     First Name
                   </label>
                   <input
@@ -75,13 +80,13 @@ const EditProfile = ({ userInfo }) => {
                     id="firstName"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
-                    className="input input-bordered w-full"
+                    className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-slate-900 outline-none focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"
                     placeholder="Enter first name"
                   />
                 </fieldset>
 
-                <fieldset className="fieldset">
-                  <label className="label" htmlFor="lastName">
+                <fieldset className="min-w-0 space-y-2">
+                  <label className="block text-sm font-bold text-slate-700" htmlFor="lastName">
                     Last Name
                   </label>
                   <input
@@ -89,13 +94,13 @@ const EditProfile = ({ userInfo }) => {
                     id="lastName"
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
-                    className="input input-bordered w-full"
+                    className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-slate-900 outline-none focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"
                     placeholder="Enter last name"
                   />
                 </fieldset>
 
-                <fieldset className="fieldset">
-                  <label className="label" htmlFor="age">
+                <fieldset className="min-w-0 space-y-2">
+                  <label className="block text-sm font-bold text-slate-700" htmlFor="age">
                     Age
                   </label>
                   <input
@@ -103,13 +108,13 @@ const EditProfile = ({ userInfo }) => {
                     id="age"
                     value={age}
                     onChange={(e) => setAge(e.target.value)}
-                    className="input input-bordered w-full"
+                    className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-slate-900 outline-none focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"
                     placeholder="Enter age"
                   />
                 </fieldset>
 
-                <fieldset className="fieldset">
-                  <label className="label" htmlFor="gender">
+                <fieldset className="min-w-0 space-y-2">
+                  <label className="block text-sm font-bold text-slate-700" htmlFor="gender">
                     Gender
                   </label>
                   <input
@@ -117,15 +122,15 @@ const EditProfile = ({ userInfo }) => {
                     id="gender"
                     value={gender}
                     onChange={(e) => setGender(e.target.value)}
-                    className="input input-bordered w-full"
+                    className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-slate-900 outline-none focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"
                     placeholder="Enter gender"
                   />
                 </fieldset>
               </div>
 
               {/* Photo URL */}
-              <fieldset className="fieldset mt-4">
-                <label className="label" htmlFor="photourl">
+              <fieldset className="mt-4 space-y-2">
+                <label className="block text-sm font-bold text-slate-700" htmlFor="photourl">
                   Profile Photo URL
                 </label>
                 <input
@@ -133,21 +138,21 @@ const EditProfile = ({ userInfo }) => {
                   id="photourl"
                   value={photoUrl}
                   onChange={(e) => setPhotoUrl(e.target.value)}
-                  className="input input-bordered w-full"
+                  className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-slate-900 outline-none focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"
                   placeholder="Paste your image URL"
                 />
               </fieldset>
 
               {/* About */}
-              <fieldset className="fieldset mt-4">
-                <label className="label" htmlFor="about">
+              <fieldset className="mt-4 space-y-2">
+                <label className="block text-sm font-bold text-slate-700" htmlFor="about">
                   About Me
                 </label>
                 <textarea
                   id="about"
                   value={about}
                   onChange={(e) => setAbout(e.target.value)}
-                  className="textarea textarea-bordered w-full h-32"
+                  className="h-32 w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 outline-none focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100"
                   placeholder="Tell something about yourself..."
                   rows={4}
                 />
@@ -156,10 +161,11 @@ const EditProfile = ({ userInfo }) => {
               {/* Save Button */}
               <div className="mt-6">
                 <button
-                  className="btn btn-primary w-full"
+                  className="h-12 w-full rounded-xl bg-indigo-600 font-bold text-white shadow-lg shadow-indigo-100 hover:-translate-y-0.5 hover:bg-indigo-700"
                   onClick={saveProfile}
+                  disabled={saving}
                 >
-                  Save Profile
+                  {saving ? "Saving..." : "Save profile"}
                 </button>
               </div>
             </div>
@@ -168,13 +174,13 @@ const EditProfile = ({ userInfo }) => {
           {/* Live Profile Preview */}
           <div className="flex flex-col gap-4 lg:sticky lg:top-24">
             <div>
-              <h2 className="text-2xl font-bold">Profile Preview</h2>
-              <p className="text-sm text-base-content/60 mt-1">
+              <h2 className="text-2xl font-black text-slate-900">Profile preview</h2>
+              <p className="mt-1 text-sm text-slate-500">
                 This is how your profile will look to others.
               </p>
             </div>
 
-            <div className="bg-base-100 rounded-2xl border border-base-300 shadow-xl p-4 w-full min-w-0">
+            <div className="surface-card min-w-0 w-full rounded-3xl p-4">
               <UserCard
                 preview={true}
                 users={{
@@ -188,8 +194,8 @@ const EditProfile = ({ userInfo }) => {
               />
             </div>
 
-            <div className="flex items-center gap-2 text-sm text-base-content/50 justify-center">
-              <span>✦</span>
+            <div className="flex items-center justify-center gap-2 text-sm text-slate-500">
+              <span className="text-indigo-500">✦</span>
               <p>Your profile preview updates as you edit.</p>
             </div>
           </div>

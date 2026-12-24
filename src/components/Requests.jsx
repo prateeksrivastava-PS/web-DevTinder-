@@ -45,34 +45,30 @@ const Requests = () => {
   if (!requests) return;
   if (requests.length === 0)
     return (
-      <div className="min-h-screen bg-base-200 flex items-center justify-center px-4">
-        <div className="card bg-base-100 shadow-xl max-w-md w-full">
-          <div className="card-body items-center text-center py-12">
-            <div className="text-6xl mb-4">👥</div>
-            <h1 className="text-2xl font-bold">No Requests Found</h1>
-            <p className="text-base-content/60 mt-2">
-              You don't have any connection requests yet.
-            </p>
-          </div>
+      <div className="page-shell flex items-center justify-center px-4">
+        <div className="surface-card max-w-md rounded-3xl px-10 py-12 text-center">
+          <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-indigo-50 text-3xl">✦</div>
+          <h1 className="text-2xl font-black text-slate-900">No requests found</h1>
+          <p className="mt-3 text-slate-500">When someone wants to connect, their request will appear here.</p>
         </div>
       </div>
     );
 
   return (
-    <div className="min-h-screen bg-base-200 px-4 py-10">
-      <div className="max-w-4xl mx-auto">
+    <div className="page-shell px-4 py-10">
+      <div className="mx-auto max-w-4xl">
         {/* Page Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold">
+        <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="mb-2 text-sm font-black uppercase tracking-[0.18em] text-indigo-600">Pending invitations</p>
+            <h1 className="page-heading text-3xl font-black md:text-4xl">
             Connection Requests
-          </h1>
-          <p className="text-base-content/60 mt-2">
-            People who are interested in connecting with you.
-          </p>
-
-          <div className="badge badge-primary badge-outline mt-4 p-3">
-            {requests.length} Pending Requests
+            </h1>
+            <p className="mt-2 text-slate-500">People who are interested in connecting with you.</p>
           </div>
+          <span className="surface-card rounded-xl px-4 py-3 text-sm font-bold text-indigo-600">
+            {requests.length} pending
+          </span>
         </div>
 
         {/* Request Cards */}
@@ -83,14 +79,14 @@ const Requests = () => {
             return (
               <div
                 key={_id}
-                className="card bg-base-100 border border-base-300 shadow-md hover:shadow-xl transition-all duration-300"
+                className="surface-card rounded-3xl transition hover:-translate-y-1"
               >
                 <div className="card-body p-5">
                   <div className="flex flex-col sm:flex-row items-center gap-5">
                     {/* Profile Image */}
                     <div className="avatar shrink-0">
-                      <div className="w-24 h-24 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
-                        <img src={fromUserId?.photoUrl} alt="User Profile" />
+                      <div className="w-24 h-24 rounded-full ring-4 ring-indigo-50">
+                        <img src={fromUserId?.photoUrl || "https://via.placeholder.com/150"} alt="User Profile" />
                       </div>
                     </div>
 
@@ -112,11 +108,11 @@ const Requests = () => {
 
                     {/* Action Buttons - UI Only */}
                     <div className="flex gap-3 w-full sm:w-auto">
-                      <button className="btn btn-primary flex-1 sm:w-28" onClick={()=>reviewRequest("accepted",_id)}>
+                      <button className="h-11 flex-1 rounded-xl bg-indigo-600 px-4 font-bold text-white shadow-lg shadow-indigo-100 hover:bg-indigo-700 sm:w-28" onClick={()=>reviewRequest("accepted",_id)}>
                         ✓ Accept
                       </button>
 
-                      <button className="btn btn-outline btn-error flex-1 sm:w-28" onClick={()=>reviewRequest("rejected",_id)}>
+                      <button className="h-11 flex-1 rounded-xl border border-slate-200 bg-white px-4 font-bold text-slate-500 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 sm:w-28" onClick={()=>reviewRequest("rejected",_id)}>
                         ✕ Reject
                       </button>
                     </div>
